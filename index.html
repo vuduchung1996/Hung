@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lan Tiên ❤️ Đức Hùng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Ngân hà sao lấp lánh */
+        .stars::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: transparent;
+            box-shadow: 20px 40px white, 120px 80px white, 200px 150px white, 300px 100px white, 400px 220px white, 500px 300px white, 600px 180px white, 700px 90px white, 800px 200px white, 900px 50px white, 1000px 400px white, 1100px 60px white;
+            animation: twinkle 10s linear infinite;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Hoa rơi */
+        .flower {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            color: #ffc0cb;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Trái tim 7 màu */
+        .heart {
+            width: 100px;
+            height: 90px;
+            position: relative;
+            transform: rotate(-45deg);
+            background: linear-gradient(45deg, red, orange, yellow, green, cyan, blue, violet);
+            background-size: 400% 400%;
+            animation: beat 1s infinite, rainbow 6s linear infinite;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.8);
+        }
+
+            .heart::before,
+            .heart::after {
+                content: "";
+                position: absolute;
+                width: 100px;
+                height: 90px;
+                background: inherit;
+                border-radius: 50%;
+            }
+
+            .heart::before {
+                top: -50px;
+                left: 0;
+            }
+
+            .heart::after {
+                top: 0;
+                left: 50px;
+            }
+
+        @keyframes beat {
+            0%, 100% {
+                transform: rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(1.2);
+            }
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .text {
+            margin-top: 40px;
+            font-size: 36px;
+            color: #ffccf9;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff80bf, 0 0 20px #ff80bf;
+            animation: fadeIn 2s ease-in-out;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+
+    <!-- Hoa rơi -->
+    <script>
+    const flowerCount = 30;
+    for (let i = 0; i < flowerCount; i++) {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (5 + Math.random() * 5) + 's';
+      flower.style.fontSize = (20 + Math.random() * 10) + 'px';
+      flower.innerText = '🌸';
+      document.body.appendChild(flower);
+    }
+    </script>
+
+    <!-- Trái tim và dòng chữ -->
+    <div class="heart"></div>
+    <div class="text">Lan Tiên ❤️ Đức Hùng</div>
+</body>
+</html>
